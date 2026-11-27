@@ -132,6 +132,8 @@ Key anchor points for commercial truck comparisons:
 
 Mods that have been checked against vanilla prices and patched. Backup of originals kept as `*_original_bak.zip`.
 
+> These are info.json `Value`s. Under RLS 2.8+ they only reach the dealer where a config has fewer than 3 valued parts, unless the mod's part values were rescaled or a `catalogValueFor` override is installed. See [Value-System.md](Value-System.md).
+
 ### Cars / Rally
 
 | Vehicle | Mod File | Config | Fixed Value | Vanilla Anchor | Notes |

@@ -18,6 +18,7 @@ Every named part in a `.jbeam` file has an `information` block:
 
 - `value` = replacement cost in USD for that individual part
 - Used by `career/modules/valueCalculator.lua` to compute repair bills and part-swap costs
+- In RLS Career Overhaul 2.8+ part values ALSO set the dealer/market price of the whole car: sum(part values in the .pc) × 0.72. Raising or lowering a mod's part values moves its RLS dealer price proportionally, and repair costs move with it. See [Value-System.md](Value-System.md).
 - If `value` is missing (no field at all), the game falls back to `700` (hardcoded default in `getRepairDetails`)
 - If `value` is `0`, the part is effectively free to replace
 
@@ -164,4 +165,4 @@ done
 
 4. **If the part is mechanical** (engine, trans, brakes): use the scaling table above, anchoring to a comparable base game part
 
-5. **If game falls back to $700**: that's the hardcoded default in `valueCalculator.lua:146`. Any non-trivial part that costs more to repair than $700 needs an explicit `value`.
+5. **If game falls back to $700**: that's the hardcoded default in `valueCalculator.lua:142` (0.40.6). Any non-trivial part that costs more to repair than $700 needs an explicit `value`.

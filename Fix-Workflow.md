@@ -39,7 +39,20 @@ for f in $(unzip -Z1 path/to/mod.zip 'vehicles/<model>/info_*.json'); do
 done
 ```
 
-## Step 4 — Fix the mod's info.json (source of truth)
+## Step 4 — RLS career: check where the dealer price comes from
+
+If the target is RLS career (2.8+), editing info.json `Value` alone does NOT change the dealer price for configs with ≥3 valued parts. Either scale the mod's part values (this also changes repair costs) or override `catalogValueFor`. See [Value-System.md](Value-System.md).
+
+Verify live through the in-game MCP server (`http://127.0.0.1:29292/mcp`, tool `run_lua`):
+
+```lua
+extensions.load("overhaul_career_market_valueCalculator")
+overhaul_career_market_valueCalculator.getVehicleCatalogProfile("<model>", "<config>")
+```
+
+It returns `catalogValue`, `catalogSource` (`"parts"` / `"partsCappedVocationalOutlier"` / `"configFallbackSparseParts"` / `"configFallback"` / `"missing"`), `partsRetailValue` and `installedPartCount`. With `catalogSource = "parts"`, the info.json `Value` has no effect on that config's dealer price.
+
+## Step 5 — Fix the mod's info.json (source of truth)
 
 If the `Value` is wrong in the mod zip (e.g. `"Value":4` instead of `$255000`), the zip must be updated:
 
@@ -52,7 +65,7 @@ unzip /path/to/mod.zip vehicles/man/info_4x2_fifthwheel_he.json
 zip -u /path/to/mod.zip vehicles/man/info_4x2_fifthwheel_he.json
 ```
 
-## Step 5 — Patch the savegame
+## Step 6 — Patch the savegame
 
 Patch **both** autosave slots. For each slot patch **two** files:
 
@@ -76,7 +89,7 @@ json.dump(ins, open(f'{BASE}/{slot}/career/insurance.json', 'w'), separators=(',
 
 > Always patch **both** `configBaseValue` and `initialValue`. They can drift apart if the mod was changed after the vehicle was first loaded. Set them to the **same** target value.
 
-## Step 6 — Verify
+## Step 7 — Verify
 
 ```bash
 python3 -c "

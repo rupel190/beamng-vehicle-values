@@ -1,6 +1,6 @@
 ---
 name: beamng-vehicle-values
-description: Strategy for researching and fixing vehicle Value (price), configBaseValue, insurance initialValue, and niceName in BeamNG.drive career savegames and mods
+description: Strategy for researching and fixing vehicle Value (price), configBaseValue, insurance initialValue, and niceName in BeamNG.drive career savegames and mods, including RLS Career Overhaul 2.8+ dealer prices, which come from jbeam part values
 ---
 
 # BeamNG Vehicle Value Research & Fix Guide

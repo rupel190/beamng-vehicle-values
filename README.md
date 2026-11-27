@@ -8,7 +8,7 @@ Community mods frequently ship with placeholder prices (`"Value": 4`) or invalid
 
 | File | Description |
 |------|-------------|
-| [Value-System.md](Value-System.md) | How `Value` flows from `info.json` → savegame (`configBaseValue`, `initialValue`), why saves go stale, and common bugs |
+| [Value-System.md](Value-System.md) | How `Value` flows from `info.json` → savegame (`configBaseValue`, `initialValue`), why saves go stale, how RLS 2.8 prices from parts instead, and common bugs |
 | [Reference-Prices.md](Reference-Prices.md) | Price ranges for all vanilla vehicles + detailed configs for T-Series; reviewed and fixed prices for real-vehicle mods |
 | [JBeam-Part-Values.md](JBeam-Part-Values.md) | Per-part `value` fields, scaling rules by category, base game reference table for engines/transmissions/body/etc. |
 | [Fix-Workflow.md](Fix-Workflow.md) | Step-by-step: find broken values, fix the mod zip, patch the savegame, verify |
@@ -16,6 +16,8 @@ Community mods frequently ship with placeholder prices (`"Value": 4`) or invalid
 ## Quick Start
 
 **Is a mod price wrong?** Check [Reference-Prices.md](Reference-Prices.md) for a comparable vanilla vehicle, then follow [Fix-Workflow.md](Fix-Workflow.md).
+
+**Under RLS 2.8+, the dealer price is part values × 0.72; info.json Value is only a fallback** (see [Value-System.md](Value-System.md)).
 
 **Sizing up a new mod vehicle:**
 1. Identify the class (car / SUV / semi truck / etc.)
