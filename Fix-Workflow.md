@@ -43,6 +43,20 @@ done
 
 If the target is RLS career (2.8+), editing info.json `Value` alone does NOT change the dealer price for configs with ≥3 valued parts. Either scale the mod's part values (this also changes repair costs) or override `catalogValueFor`. See [Value-System.md](Value-System.md).
 
+**Recommended: rescale part values, don't override RLS** (decided 2026-11-27; goal "most realistic while balanced prices"). For each mod, multiply `information.value` of every part under `vehicles/<model>/` by one factor:
+
+```
+factor = median over the mod's configs of  (target price − 0.72 × fixed parts) / (0.72 × own parts)
+
+own parts   = summed value of the config's parts under vehicles/<model>/
+fixed parts = summed value of the config's parts under vehicles/common/
+```
+
+- This keeps the mod author's relative part prices, and repair and part-shop costs scale with the car.
+- **Never scale parts under `vehicles/common/`**: other cars share them.
+- If fewer than about half of a mod's parts carry a `value`, first fill the missing ones by part category (base-game medians, see [JBeam-Part-Values.md](JBeam-Part-Values.md)), then scale. Of the 33 repriced mods, 30 have values on 96–100% of their parts; the sparse ones are EvoIX (23%), Peugeot_205_GTi_Beta (30%) and raiiiu_e30_revamp (15%).
+- Some per-config drift is expected and acceptable: a beater or restoration config can't be expressed through part values, and RLS applies its own age and mileage depreciation on top of the catalog price.
+
 Verify live through the in-game MCP server (`http://127.0.0.1:29292/mcp`, tool `run_lua`):
 
 ```lua
