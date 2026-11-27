@@ -152,6 +152,12 @@ done
 
 ---
 
+## Rescaling a mod's part values (RLS 2.8)
+
+Under RLS 2.8 a car's dealer price is sum(part values) × 0.72, so moving a mod's price means scaling its parts. Multiply `information.value` of every part under the mod's own `vehicles/<model>/` by one factor (formula in [Fix-Workflow.md](Fix-Workflow.md) Step 4); never touch `vehicles/common/`. If fewer than about half of the mod's parts carry a `value`, first fill the missing ones by category, using medians of the base-game parts in the same category (EvoIX and raiiiu_e30_revamp were filled from covet, sunburst2, etki, vivace and bastion). The scaling rules and the $700 fallback above still apply.
+
+The 2026-11-27 rescale of all 63 repriced mods, its scripts and per-zip factors are recorded in `steamapps/common/BeamNG.drive/real-vehicles-BACKUP/rescale-2026-11-27/`; see [Reference-Prices.md](Reference-Prices.md#part-value-rescale-2026-11-27).
+
 ## Diagnosing missing values in mod jbeams
 
 1. **Find all `information` blocks without `value`:**

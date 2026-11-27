@@ -132,7 +132,7 @@ Key anchor points for commercial truck comparisons:
 
 Mods that have been checked against vanilla prices and patched. Backup of originals kept as `*_original_bak.zip`.
 
-> These are info.json `Value`s. Under RLS 2.8+ they only reach the dealer where a config has fewer than 3 valued parts, unless the mod's part values were rescaled or a `catalogValueFor` override is installed. See [Value-System.md](Value-System.md).
+> These are info.json `Value`s. Under RLS 2.8+ they only reach the dealer where a config has fewer than 3 valued parts, unless the mod's part values were rescaled or a `catalogValueFor` override is installed. See [Value-System.md](Value-System.md). The part values in all of these zips were rescaled on 2026-11-27 so RLS's dealer price lands near these `Value`s; see [Part-value rescale](#part-value-rescale-2026-11-27) below.
 
 ### Cars / Rally
 
@@ -265,6 +265,92 @@ Mods that have been checked against vanilla prices and patched. Backup of origin
 | MAN TGS Euro 6 | `MAN-TGS_fix_pto_and_pricing.zip` | 4x2 Fifth Wheel HE | ~$245,000 | |
 | MAN TGS Euro 6 | `MAN-TGS_fix_pto_and_pricing.zip` | 6x4 Fifth Wheel | ~$305,000 | |
 | MAN TGS Euro 6 | `MAN-TGS_fix_pto_and_pricing.zip` | 8x8 Quarry Dumper | ~$585,000 | |
+
+### Part-value rescale (2026-11-27)
+
+RLS 2.8 bypassed most of the April info.json prices (see [Value-System.md](Value-System.md)), so each repriced mod's own parts (`vehicles/<model>/`, never `vehicles/common/`) were multiplied by one factor so that RLS's dealer price lands near the info.json `Value`. Method: [Fix-Workflow.md](Fix-Workflow.md) Step 4. The zips are in `steamapps/common/BeamNG.drive/mods/real-vehicles-repriced/`.
+
+Result, checked live in RLS: for the mods in the tables above, 420 of 720 configs are within ±25% of our `Value` (159 before), median RLS/`Value` ratio 1.01 (was 0.79). For the 30 mods marked "no" below: 2,300 of 2,806 configs within ±25%, median ratio 1.01. One factor per mod can't fit every config, so for a few mods the median error went up (`evo_vi_fox`, `VWFox (1)`, `audi_a6_andronisk_v12`, `bmw_5-series_e60_stef_pedro`, `matissator_e34`).
+
+The rows marked "no" were repriced in April but never entered in the tables above; their prices are in their info.json files and, after the rescale, in `rls_live_prices_after.json`.
+
+- **Record:** `steamapps/common/BeamNG.drive/real-vehicles-BACKUP/rescale-2026-11-27/`: `README.md`, `factors.tsv` (source of the table below), `rls_live_prices_after.json`, and the scripts (`plan_rescale.py`, `apply_rescale.py`, `expected_values.py`, `rls_parts_price.py`). Re-run with `plan_rescale.py` then `apply_rescale.py`, game closed.
+- **Backups** in `real-vehicles-BACKUP/`: `<name>_repriced_bak.zip` (April prices, original parts, right before the rescale) and `<name>_original_bak.zip` (author originals, pre-April).
+- **Rollback one mod:** copy `<name>_repriced_bak.zip` back over `mods/real-vehicles-repriced/<name>.zip`.
+- **Median price error** = median over the mod's configs of |RLS price / `Value` − 1|.
+
+| Mod File | Part factor | Valued parts | Median price error before → after | Configs | In tables above |
+|----------|-------------|--------------|-----------------------------------|---------|-----------------|
+| `Ananda_Andika_Suzuki_Carry.zip` | ×1.89 | 99% | 47% → 17% | 21 | no |
+| `Audi_A8_V11_RELEASE_PHAIEN.zip` | ×1.77 | 100% | 42% → 18% | 6 | yes |
+| `Beef_Edited_Poppukorn_Suzuki_Fronx_v104.zip` | ×1.24 | 100% | 18% → 2% | 44 | no |
+| `Beef_Innova_Reborn.zip` | ×0.92 | 99% | 13% → 9% | 32 | no |
+| `Beef_TNGA_Innova.zip` | ×1.73 | 100% | 42% → 13% | 29 | no |
+| `EvoIX.zip` | ×5.90 | 23% (+55 filled) | 97% → 8% | 4 | yes |
+| `FordCrownVic.zip` | — | 100% | not rescaled: old-format `.pc`, RLS uses config `Value` (already exact) | 0 | yes |
+| `GMA_T50Frix.zip` | ×4.12 | 100% | 76% → 6% | 71 | no |
+| `LRDefender110X.zip` | ×1.61 | 99% | 38% → 15% | 43 | no |
+| `MAN-TGS_fix_pto_and_pricing.zip` | ×2.15 | 100% | 53% → 13% | 56 | yes |
+| `Mercedes Benz SL63_V1.3 Release.zip` | ×2.39 | 100% | 57% → 14% | 6 | yes |
+| `MercedesAMGONE_V10_RELEASE_PHAIEN.zip` | ×15.15 | 99% | 93% → 0% | 6 | yes |
+| `NissanGT-R_R35_fix.zip` | ×1.70 | 100% | 41% → 31% | 13 | yes |
+| `Nissan_silvia_S15.zip` | ×1.56 | 97% | 38% → 33% | 30 | no |
+| `Pagani_Huayra_rework.zip` | ×22.81 | 96% | 95% → 10% | 9 | yes |
+| `Peugeot205JP.zip` | ×0.64 | 100% | 54% → 19% | 33 | yes |
+| `PeugeotQuasar_BAIXXO_v2.zip` | ×0.76 | 99% | 31% → 4% | 4 | yes |
+| `Peugeot_205_GTi_Beta_061.zip` | — | 30% | not rescaled | 0 | yes |
+| `Polo_WRC_refreshd.zip` | ×1.66 | 100% | 40% → 0% | 1 | yes |
+| `Raffa_Toyota_Raize.zip` | ×0.71 | 100% | 41% → 10% | 30 | no |
+| `ScenicJP.zip` | ×1.57 | 99% | 36% → 0% | 1 | yes |
+| `SciroccoRemaster.zip` | ×2.61 | 99% | 61% → 20% | 53 | yes |
+| `VWFox (1).zip` | ×0.87 | 99% | 26% → 34% | 7 | yes |
+| `acm_haval_f7_GR_22_07_2025_final.zip` | ×0.84 | 99% | 18% → 11% | 17 | no |
+| `audi_a6_andronisk_v12.zip` | ×1.14 | 87% | 18% → 24% | 16 | no |
+| `avantime_v206.zip` | ×1.56 | 100% | 36% → 2% | 20 | no |
+| `bmw_5-series_e60_stef_pedro.zip` | ×0.96 | 100% | 18% → 21% | 27 | yes |
+| `bmw_M3_e92_rework_ringt0n_fixed.zip` | ×0.63 | 100% | 71% → 21% | 85 | yes |
+| `bmwe36_revamp_adamplg.zip` | ×0.72 | 100% | 41% → 27% | 70 | yes |
+| `bug-VW-type1.1.zip` | ×0.90 | 98% | 24% → 14% | 27 | yes |
+| `countach_0151.zip` | ×3.89 | 100% | 74% → 36% | 28 | yes |
+| `daciapack_kajto_fastlane.zip` | ×0.38 | 100% | 152% → 6% | 1378 | no |
+| `docroswagge_ax1casper_upd6.zip` | ×0.84 | 98% | 19% → 11% | 13 | no |
+| `docroswagge_exy10sera.zip` | ×0.81 | 99% | 24% → 4% | 11 | no |
+| `estjza80.zip` | ×1.48 | 100% | 31% → 27% | 22 | yes |
+| `evo_vi_fox.zip` | ×1.78 | 100% | 51% → 59% | 33 | no |
+| `ford_smax_fastlane_kajto.zip` | ×0.98 | 100% | 10% → 10% | 303 | no |
+| `fordcrownvictoria.zip` | ×1.22 | 94% | 18% → 5% | 46 | no |
+| `fps_veyron_PBR_hotfix.zip` | ×15.31 | 100% | 93% → 3% | 6 | yes |
+| `innocent_TriX_lizt_smod_Bugatti_Chiron.zip` | ×31.01 | 100% | 97% → 21% | 28 | no |
+| `lamborghini-gallardo-improved.zip` | ×4.31 | 100% | 77% → 14% | 18 | yes |
+| `maluch_remastered_16.zip` | ×0.31 | 89% | 194% → 39% | 153 | no |
+| `matcharger.zip` | ×3.59 | 100% | 61% → 36% | 72 | no |
+| `matissator_e30.zip` | ×1.27 | 100% | 39% → 35% | 51 | yes |
+| `matissator_e34.zip` | ×1.04 | 100% | 50% → 52% | 88 | yes |
+| `mbclass_fastlane.zip` | ×1.27 | 100% | 20% → 5% | 24 | no |
+| `meowbronco.zip` | ×1.74 | 99% | 52% → 25% | 4 | no |
+| `mestari_q8_v3.zip` | ×1.77 | 99% | 43% → 22% | 11 | no |
+| `nissan-370z_ABfixv2.zip` | ×0.53 | 100% | 87% → 18% | 18 | no |
+| `oldsfullsize_demo.zip` | ×11.16 | 99% | 60% → 57% | 101 | no |
+| `qashqai16_fastlane.zip` | ×0.69 | 100% | 43% → 7% | 51 | no |
+| `raiiiu_audir8_v3.5.zip` | ×0.98 | 100% | 2% → 1% | 11 | yes |
+| `raiiiu_bentleybentaga.zip` | ×4.10 | 100% | 75% → 3% | 20 | yes |
+| `raiiiu_camryrevamp_v36.zip` | ×0.99 | 99% | 22% → 21% | 15 | yes |
+| `raiiiu_e30_revamp.zip` | ×3.32 | 15% (+44 filled) | 0% → 1% | 5 | yes |
+| `raiiiu_genesisg90_release.zip` | ×2.36 | 100% | 57% → 2% | 6 | yes |
+| `raiiiu_hondacivic_betarelease_V15.zip` | ×0.79 | 99% | 25% → 10% | 7 | yes |
+| `raiiiu_xc90revamp.zip` | ×2.10 | 100% | 52% → 6% | 10 | yes |
+| `s550.zip` | ×0.85 | 99% | 23% → 21% | 40 | no |
+| `skodafabia2rework.zip` | ×1.31 | 100% | 23% → 12% | 38 | no |
+| `v140sV2.zip` | ×1.61 | 99% | 35% → 8% | 17 | yes |
+| `v_1_1_tgr2020_remods.zip` | ×1.41 | 100% | 28% → 8% | 48 | no |
+| `wcharger_lj.zip` | ×2.22 | 100% | 54% → 21% | 45 | no |
+
+### Known broken mods
+
+| Mod File | Problem |
+|----------|---------|
+| `W124Update4.zip` | Packaged one folder deep (`W124Update4/vehicles/...`), so the game never loads it. The original download already had that layout. |
+| `Peugeot_205_GTi_Beta_061.zip` | Ships `info_1p9M.json` but no `.pc` at all, so RLS prices it at $0 (`catalogSource = "missing"`). |
 
 ---
 

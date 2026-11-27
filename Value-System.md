@@ -41,13 +41,13 @@ vehicleInfo.Value = catalog price
 purchase
 ```
 
-- **info.json `Value` is only a fallback:** used when fewer than 3 parts in the .pc carry a value (`MIN_PC_PARTS_FOR_PARTS_CATALOG = 3`, source `configFallbackSparseParts`) or when no part carries a value at all (`configFallback`).
+- **info.json `Value` is only a fallback:** used when fewer than 3 parts in the .pc carry a value (`MIN_PC_PARTS_FOR_PARTS_CATALOG = 3`, source `configFallbackSparseParts`) or when no part carries a value at all (`configFallback`). An old flat-format `.pc` (`{fullsize_hood="fullsize_hood", ...}`, no `parts` or `partsTree` key) is read as zero parts, so such configs always fall back to `Value`.
 - **Mixer / vocational upfits** are capped at 1.10 × the config `Value` (source `partsCappedVocationalOutlier`). No part values and no config `Value` → price 0, source `missing`.
 - The RLS mod zip lives in the install dir, `steamapps/common/BeamNG.drive/mods/rls/`, not the userfolder's `mods/`.
 - **Cache:** RLS caches the part sums in `/temp/rls_career/valueCalculator/pcPartsStats.txt` (userfolder temp), keyed by a stamp of the installed mod set. The file does not exist until career has run once.
 - **Already-owned cars** keep the `configBaseValue` / `initialValue` stored in the save; the parts-based price only applies to what the dealer shows.
 
-The two prices diverge a lot in practice: of 710 parts-priced mod configs with a hand-set info.json `Value`, the median RLS price was 0.79× that `Value` and only 126 landed within ±25% (Veyron $1.9M → $121,385; Evo IX $100k → ~$1.6k).
+The two prices diverge a lot in practice. Before the 2026-11-27 part-value rescale (see [Reference-Prices.md](Reference-Prices.md)), of 710 parts-priced mod configs with a hand-set info.json `Value`, the median RLS price was 0.79× that `Value` and only 149 landed within ±25% (Veyron $1.9M → $121,385; Evo IX $100k → ~$1.6k).
 
 To check a config live, see Step 4 in [Fix-Workflow.md](Fix-Workflow.md).
 
